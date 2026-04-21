@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Organically Grown</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sb-logo">
+                <span class="sb-emblem">✦</span>
+                <div>
+                    <span class="sb-name">Organically Grown</span>
+                    <span class="sb-sub">Admin Dashboard</span>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="sb-link active" data-view="dashboard" onclick="showView('dashboard',this)">
+                <i class="fas fa-chart-pie"></i> Overview
+            </a>
+            <a href="#" class="sb-link" data-view="bookings" onclick="showView('bookings',this)">
+                <i class="fas fa-calendar-check"></i> Bookings
+                <span class="sb-badge" id="pendingBadge">0</span>
+            </a>
+            <a href="#" class="sb-link" data-view="calendar" onclick="showView('calendar',this)">
+                <i class="fas fa-calendar-alt"></i> Calendar
+            </a>
+            <a href="#" class="sb-link" data-view="subscribers" onclick="showView('subscribers',this)">
+                <i class="fas fa-users"></i> Subscribers
+            </a>
+            <a href="#" class="sb-link" data-view="newsletter" onclick="showView('newsletter',this)">
+                <i class="fas fa-paper-plane"></i> Newsletter
+            </a>
+            <a href="#" class="sb-link" data-view="services" onclick="showView('services',this)">
+                <i class="fas fa-list-check"></i> Services
+            </a>
+            <a href="#" class="sb-link" data-view="messages" onclick="showView('messages',this)">
+                <i class="fas fa-envelope"></i> Messages
+                <span class="sb-badge" id="msgBadge">0</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="sb-back">
+                <i class="fas fa-arrow-left"></i> View Website
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h1 class="view-title" id="viewTitle">Overview</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="topbar-date" id="topbarDate"></span>
+                <div class="topbar-avatar">JH</div>
+            </div>
+        </header>
+
+        <!-- ===== DASHBOARD VIEW ===== -->
+        <div class="view active" id="view-dashboard">
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="sc-icon forest"><i class="fas fa-calendar-check"></i></div>
+                    <div class="sc-body">
+                        <span class="sc-label">Total Bookings</span>
+                        <span class="sc-val" id="totalBookings">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="sc-icon gold"><i class="fas fa-clock"></i></div>
+                    <div class="sc-body">
+                        <span class="sc-label">Pending Confirmation</span>
+                        <span class="sc-val" id="pendingBookings">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="sc-icon sage"><i class="fas fa-users"></i></div>
+                    <div class="sc-body">
+                        <span class="sc-label">Newsletter Subscribers</span>
+                        <span class="sc-val" id="totalSubscribers">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="sc-icon earth"><i class="fas fa-envelope"></i></div>
+                    <div class="sc-body">
+                        <span class="sc-label">Contact Messages</span>
+                        <span class="sc-val" id="totalMessages">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-grid">
+                <!-- Recent Bookings -->
+                <div class="dash-panel">
+                    <div class="panel-header">
+                        <h3>Recent Bookings</h3>
+                        <a href="#" onclick="showView('bookings');return false" class="panel-link">View all</a>
+                    </div>
+                    <div class="panel-body" id="recentBookings"></div>
+                </div>
+                <!-- Services Overview -->
+                <div class="dash-panel">
+                    <div class="panel-header">
+                        <h3>Bookings by Service</h3>
+                    </div>
+                    <div class="panel-body" id="serviceBreakdown"></div>
+                </div>
+            </div>
+
+            <!-- Recent Subscribers -->
+            <div class="dash-panel mt-1">
+                <div class="panel-header">
+                    <h3>Recent Subscribers</h3>
+                    <a href="#" onclick="showView('subscribers');return false" class="panel-link">View all</a>
+                </div>
+                <div class="panel-body" id="recentSubscribers"></div>
+            </div>
+        </div>
+
+        <!-- ===== BOOKINGS VIEW ===== -->
+        <div class="view" id="view-bookings">
+            <div class="view-toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search bookings…" id="bookingSearch" oninput="renderBookings()">
+                    </div>
+                    <select id="statusFilter" onchange="renderBookings()" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="cancelled">Cancelled</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn-admin btn-add" onclick="openAddBooking()">
+                        <i class="fas fa-plus"></i> Add Booking
+                    </button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="admin-table" id="bookingsTable">
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTbody"></tbody>
+                </table>
+                <p class="empty-state" id="bookingsEmpty" style="display:none">
+                    <i class="fas fa-calendar-xmark"></i><br>No bookings yet. They'll appear here when clients book.
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== CALENDAR VIEW ===== -->
+        <div class="view" id="view-calendar">
+            <div class="calendar-wrap">
+                <div class="cal-header">
+                    <button class="cal-nav" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <h2 id="calTitle"></h2>
+                    <button class="cal-nav" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="cal-grid-header">
+                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+                    <span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div class="cal-grid" id="calGrid"></div>
+            </div>
+            <div class="cal-events" id="calEvents">
+                <h3>Select a day to see bookings</h3>
+            </div>
+        </div>
+
+        <!-- ===== SUBSCRIBERS VIEW ===== -->
+        <div class="view" id="view-subscribers">
+            <div class="view-toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search subscribers…" id="subSearch" oninput="renderSubscribers()">
+                    </div>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn-admin btn-export" onclick="exportSubscribers()">
+                        <i class="fas fa-download"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Subscribed</th>
+                            <th>Discount Used</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subsTbody"></tbody>
+                </table>
+                <p class="empty-state" id="subsEmpty" style="display:none">
+                    <i class="fas fa-users-slash"></i><br>No subscribers yet. The newsletter signup on the website will populate this list.
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== NEWSLETTER VIEW ===== -->
+        <div class="view" id="view-newsletter">
+            <div class="newsletter-admin">
+                <div class="nl-composer">
+                    <h3>Compose Newsletter</h3>
+                    <div class="nl-field">
+                        <label>Subject Line</label>
+                        <input type="text" id="nlSubject" placeholder="e.g. April Juice Cleanse Menu is Here! 🌿">
+                    </div>
+                    <div class="nl-field">
+                        <label>Preview Text <span class="field-hint">(shows in inbox before opening)</span></label>
+                        <input type="text" id="nlPreview" placeholder="e.g. Your fresh spring reset starts now...">
+                    </div>
+                    <div class="nl-field">
+                        <label>Message</label>
+                        <textarea id="nlBody" rows="12" placeholder="Write your newsletter here...&#10;&#10;Love & Light 🌿&#10;— Jocelyn"></textarea>
+                    </div>
+                    <div class="nl-actions">
+                        <button class="btn-admin btn-ghost" onclick="saveDraft()">
+                            <i class="fas fa-save"></i> Save Draft
+                        </button>
+                        <button class="btn-admin btn-send" onclick="sendNewsletter()">
+                            <i class="fas fa-paper-plane"></i> Send to All Subscribers
+                        </button>
+                    </div>
+                    <div class="nl-sent-msg" id="nlSentMsg"></div>
+                </div>
+                <div class="nl-sidebar">
+                    <div class="nl-stats-card">
+                        <h4>Subscriber Stats</h4>
+                        <div class="nl-stat">
+                            <span>Total subscribers</span>
+                            <strong id="nlTotalSubs">0</strong>
+                        </div>
+                        <div class="nl-stat">
+                            <span>Will receive this email</span>
+                            <strong id="nlActiveSubs">0</strong>
+                        </div>
+                    </div>
+                    <div class="nl-history-card">
+                        <h4>Sent Newsletters</h4>
+                        <div id="nlHistory" class="nl-history-list"></div>
+                    </div>
+                    <div class="nl-tips">
+                        <h4>✦ Content Ideas</h4>
+                        <ul>
+                            <li>Monthly juice cleanse menu reveal</li>
+                            <li>Wellness tips &amp; recipes</li>
+                            <li>New service announcements</li>
+                            <li>Holistic astrology monthly insight</li>
+                            <li>BioScan education content</li>
+                            <li>Client success stories</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SERVICES VIEW ===== -->
+        <div class="view" id="view-services">
+            <div class="view-toolbar">
+                <div class="toolbar-left">
+                    <h3 style="color:var(--text);font-size:1rem;font-weight:600">Manage your services — edit pricing, duration, or pause any offering.</h3>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn-admin btn-add" onclick="openAddService()">
+                        <i class="fas fa-plus"></i> Add Service
+                    </button>
+                </div>
+            </div>
+            <div class="services-admin" id="servicesAdmin"></div>
+        </div>
+
+        <!-- ===== MESSAGES VIEW ===== -->
+        <div class="view" id="view-messages">
+            <div class="messages-list" id="messagesList"></div>
+            <p class="empty-state" id="messagesEmpty" style="display:none">
+                <i class="fas fa-envelope-open"></i><br>No contact messages yet.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- ADD/EDIT BOOKING MODAL -->
+    <div class="admin-modal-backdrop" id="addBookingModal">
+        <div class="admin-modal">
+            <div class="am-header">
+                <h3 id="bookingModalTitle">Add Booking</h3>
+                <button onclick="closeAdminModal('addBookingModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="am-body">
+                <div class="am-row">
+                    <div class="am-field">
+                        <label>Client Name *</label>
+                        <input type="text" id="abClient" placeholder="Full name">
+                    </div>
+                    <div class="am-field">
+                        <label>Email *</label>
+                        <input type="email" id="abEmail" placeholder="Email address">
+                    </div>
+                </div>
+                <div class="am-row">
+                    <div class="am-field">
+                        <label>Phone</label>
+                        <input type="tel" id="abPhone" placeholder="Phone number">
+                    </div>
+                    <div class="am-field">
+                        <label>Service *</label>
+                        <select id="abService"></select>
+                    </div>
+                </div>
+                <div class="am-row">
+                    <div class="am-field">
+                        <label>Date *</label>
+                        <input type="date" id="abDate">
+                    </div>
+                    <div class="am-field">
+                        <label>Time *</label>
+                        <select id="abTime">
+                            <option value="">Select time</option>
+                            <option>9:00 AM</option><option>9:30 AM</option>
+                            <option>10:00 AM</option><option>10:30 AM</option>
+                            <option>11:00 AM</option><option>11:30 AM</option>
+                            <option>12:00 PM</option><option>1:00 PM</option>
+                            <option>1:30 PM</option><option>2:00 PM</option>
+                            <option>2:30 PM</option><option>3:00 PM</option>
+                            <option>4:00 PM</option><option>5:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="am-field">
+                    <label>Status</label>
+                    <select id="abStatus">
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="am-field">
+                    <label>Notes</label>
+                    <textarea id="abNotes" rows="3" placeholder="Any notes about this booking..."></textarea>
+                </div>
+            </div>
+            <div class="am-footer">
+                <button class="btn-admin btn-ghost" onclick="closeAdminModal('addBookingModal')">Cancel</button>
+                <button class="btn-admin btn-add" onclick="saveBooking()">Save Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organically Grown | Holistic Integrative Healing with Dr. Jocelyn</title>
+    <meta name="description" content="Wellness with Purpose. Heal Intentionally. Holistic coaching, astrology readings, juice cleanses, tarot, and BioScan assessments with Dr. J.L. Harris. Chicago, IL.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span class="logo-emblem">✦</span>
+                <div class="logo-text">
+                    <span class="logo-main">Organically Grown</span>
+                    <span class="logo-tag">Holistic Integrative Healing</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#juice" class="nav-link">Juice Programs</a></li>
+                <li><a href="#healing" class="nav-link">Healing Arts</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#" class="nav-link nav-cta" onclick="openBooking();return false;">Book Now</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="admin.html" class="admin-btn" title="Admin Dashboard"><i class="fas fa-lock"></i></a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-inner">
+            <div class="hero-content">
+                <p class="hero-eyebrow">
+                    <span class="eyebrow-gem">✦</span>
+                    Love &amp; Light · Chicago, IL
+                </p>
+                <h1 class="hero-title">
+                    <em>Wellness</em> with Purpose.<br>
+                    Heal <span class="gold-text">Intentionally.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Reconnect with your inner healer through nutrient-rich living, holistic astrology, juice therapy, and heart-centered coaching with Dr. J.L. Harris.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-gold" onclick="openBooking()">
+                        <i class="fas fa-calendar-check"></i>
+                        Book a Session
+                    </button>
+                    <a href="#services" class="btn btn-ghost-white">
+                        Explore Services <i class="fas fa-arrow-down"></i>
+                    </a>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-pill"><i class="fas fa-leaf"></i> Holistic Coaching</div>
+                    <div class="trust-pill"><i class="fas fa-star"></i> Astrology Readings</div>
+                    <div class="trust-pill"><i class="fas fa-seedling"></i> Juice Programs</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-cue">
+            <div class="scroll-line-anim"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- MARQUEE RIBBON -->
+    <div class="ribbon">
+        <div class="ribbon-track">
+            <span>✦ Wellness with Purpose</span>
+            <span>✦ Heal Intentionally</span>
+            <span>✦ Love &amp; Light</span>
+            <span>✦ You Are the Cure</span>
+            <span>✦ Holistic Integrative Healing</span>
+            <span>✦ Wellness with Purpose</span>
+            <span>✦ Heal Intentionally</span>
+            <span>✦ Love &amp; Light</span>
+            <span>✦ You Are the Cure</span>
+            <span>✦ Holistic Integrative Healing</span>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">What We Offer</p>
+                <h2 class="section-title">Healing Services<br><em>Designed for You</em></h2>
+                <p class="section-sub">Every offering is delivered with love, intention, and a deep commitment to your whole-person wellness journey.</p>
+            </div>
+
+            <!-- Category: Wellness Coaching -->
+            <div class="service-category">
+                <div class="cat-label">
+                    <div class="cat-icon"><i class="fas fa-heart-pulse"></i></div>
+                    <h3>Wellness Coaching</h3>
+                </div>
+                <div class="service-grid">
+                    <div class="service-card reveal" onclick="openBooking('Initial Holistic Wellness Consultation')">
+                        <div class="sc-top">
+                            <span class="sc-badge free">Free</span>
+                            <span class="sc-duration"><i class="fas fa-clock"></i> 45 min</span>
+                        </div>
+                        <h4>Initial Holistic Wellness Consultation</h4>
+                        <p>Your healing journey begins here. We discuss your health history, goals, and what whole-person wellness looks like for you specifically.</p>
+                        <div class="sc-footer">
+                            <span class="sc-price">Complimentary</span>
+                            <span class="sc-book">Book <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                    <div class="service-card reveal" onclick="openBooking('30 Minute Health & Wellness Consultation')">
+                        <div class="sc-top">
+                            <span class="sc-duration"><i class="fas fa-clock"></i> 30 min</span>
+                        </div>
+                        <h4>30 Min Health &amp; Wellness Consultation</h4>
+                        <p>A focused session covering your current health history and lifestyle goals to map your next intentional steps forward.</p>
+                        <div class="sc-footer">
+                            <span class="sc-price">$45</span>
+                            <span class="sc-book">Book <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                    <div class="service-card reveal featured-card" onclick="openBooking('Coaching Session')">
+                        <div class="sc-top">
+                            <span class="sc-badge popular">Most Popular</span>
+                            <span class="sc-duration"><i class="fas fa-clock"></i> 60 min</span>
+                        </div>
+                        <h4>Coaching Session</h4>
+                        <p>Ongoing, personalized support for your wellness journey. Track progress, adjust your protocol, and stay aligned with your healing goals.</p>
+                        <div class="sc-footer">
+                            <span class="sc-price">$85</span>
+                            <span class="sc-book">Book <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                    <div class="service-card reveal" onclick="openBooking('Breaking Unhealthy Cycles')">
+                        <div class="sc-top">
+                            <span class="sc-duration"><i class="fas fa-clock"></i> 45 min</span>
+                        </div>
+                        <h4>Breaking Unhealthy Cycles</h4>
+                        <p>Ready to break patterns that no longer serve you? This focused call identifies cycles and creates a sustainable plan for lasting transformation.</p>
+                        <div class="sc-footer">
+                            <span class="sc-price">$65</span>
+                            <span class="sc-book">Book <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category: Juice Programs -->
+            <div class="service-category">
+                <div class="cat-label">
+                    <div class="cat-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Juice Programs</h3>
+                </div>
+                <div class="service-grid">
+                    <div class="service-card reveal juice-sc" onclick="openBooking('Monthly Juice Cleanse/Reset')">
+                        <div class="sc-top">
+                            <span class="sc-badge this-month">This Month</span>
+                            <span class="sc-duration"><i class="fas fa-calendar"></i> Multi-day</span>
+                        </div>
+                        <h4>Monthly Juice Cleanse &amp; Reset</h4>
+                        <p>A curated cleanse menu that rotates each month, designed to reset your system. Select your dates and your personalized menu appears automatically.</p>
+                        <div class="sc-footer">
+                            <span class="sc-price">From $75</span>
+                            <span class="sc-book">Order <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                    <div class="service-card reveal juice-sc featured-card" onclick="openBooking('JUICED By Jocelyn Juice Plans')">
+                        <div class="sc-top">
+                            <span class="sc-badge new">New</span>
+                            <span class="sc-duration"><i class="fas fa-truck"></i> Pickup</span>
+                        </div>
+                        <h4>JUICED By Jocelyn — Custom Juice Plans</h4>
+                        <p>Custom juice plans crafted around your health goals. Choose your plan, preferred pickup date and time — Jocelyn handles the rest.</p>
+                        <div class="sc-footer">
+                            <span class="sc-price">From $55</span>
+                            <span class="sc-book">Order <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                    <div class="service-card reveal" onclick="openBooking('Call to Discuss Cleanse')">
+                        <div class="sc-top">
+                            <span class="sc-badge free">Free</span>
+                            <span class="sc-duration"><i class="fas fa-clock"></i> 20 min</span>
+                        </div>
+                        <h4>Call to Discuss Your Cleanse</h4>
+                        <p>Not sure which cleanse is right for you? Let's talk. Jocelyn will help you find the perfect protocol for your body and goals.</p>
+                        <div class="sc-footer">
+                            <span class="sc-price">Complimentary</span>
+                            <span class="sc-book">Book <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category: Healing Arts -->
+            <div class="service-category">
+                <div class="cat-label">
+                    <div class="cat-icon"><i class="fas fa-star-and-crescent"></i></div>
+                    <h3>Healing Arts</h3>
+                </div>
+                <div class="service-grid">
+                    <div class="service-card reveal" onclick="openBooking('Holistic Astrology Reading')">
+                        <div class="sc-top">
+                            <span class="sc-badge popular">Popular</span>
+                            <span class="sc-duration"><i class="fas fa-clock"></i> 60 min</span>
+                        </div>
+                        <h4>Holistic Astrology Reading</h4>
+                        <p>Your birth chart is the map — you are the journey. Discover how your stars align for healing, purpose, and transformation in your life.</p>
+                        <div class="sc-footer">
+                            <span class="sc-price">$95</span>
+                            <span class="sc-book">Book <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                    <div class="service-card reveal" onclick="openBooking('Holistic Astrology Experience Review')">
+                        <div class="sc-top">
+                            <span class="sc-duration"><i class="fas fa-clock"></i> 30 min</span>
+                        </div>
+                        <h4>Astrology Experience Review</h4>
+                        <p>A focused follow-up to your astrology reading — diving deeper into one area of your chart and how it connects to your healing path.</p>
+                        <div class="sc-footer">
+                            <span class="sc-price">$55</span>
+                            <span class="sc-book">Book <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                    <div class="service-card reveal" onclick="openBooking('1-Question Tarot Reading')">
+                        <div class="sc-top">
+                            <span class="sc-duration"><i class="fas fa-magic"></i> Pre-recorded</span>
+                        </div>
+                        <h4>1-Question Tarot Reading</h4>
+                        <p>Clarity around a single area of your life. Submit your one focused question and receive a thoughtfully recorded tarot reading for deep insight.</p>
+                        <div class="sc-footer">
+                            <span class="sc-price">$35</span>
+                            <span class="sc-book">Book <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                    <div class="service-card reveal" onclick="openBooking('BioScan Assessment')">
+                        <div class="sc-top">
+                            <span class="sc-duration"><i class="fas fa-clock"></i> 60 min</span>
+                        </div>
+                        <h4>BioScan Assessment</h4>
+                        <p>FDA-cleared state-of-the-art biometric technology that analyzes what your body is communicating. Discover what's beneath the surface.</p>
+                        <div class="sc-footer">
+                            <span class="sc-price">$120</span>
+                            <span class="sc-book">Book <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-photo-side reveal">
+                    <div class="about-img-wrap">
+                        <img src="images/about.jpg" alt="Dr. Jocelyn J.L. Harris — Holistic Wellness Coach">
+                        <div class="about-badge">
+                            <i class="fas fa-certificate"></i>
+                            <span>PhD · Holistic Integrative Healing</span>
+                        </div>
+                    </div>
+                    <div class="about-quote-card">
+                        <span class="quote-mark">"</span>
+                        <p>You are the cure.<br>My role is simply to help you remember that.</p>
+                        <span class="quote-attr">— Dr. J.L. Harris</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <p class="eyebrow">The Healer Behind the Practice</p>
+                    <h2 class="section-title">Dr. J.L. Harris, PhD<br><em>Love &amp; Light</em></h2>
+                    <p class="about-lead">Jocelyn is a PhD-certified holistic integrative healing practitioner, wellness coach, holistic astrologist, and juice therapist — dedicated to helping you rise into your fullest, most vital self.</p>
+                    <p class="about-body">Her practice is rooted in the unwavering belief that <strong>you already carry the cure within you</strong>. Through nutrient-rich living, natural medicine, astrology, tarot, and heart-centered coaching, Jocelyn guides you back to yourself — to balance, vitality, and intentional healing that lasts.</p>
+                    <div class="about-pillars">
+                        <div class="pillar reveal">
+                            <div class="pillar-icon"><i class="fas fa-leaf"></i></div>
+                            <div class="pillar-text">
+                                <h4>Natural Medicine</h4>
+                                <p>Nutrient-rich living, juice therapy, and cleansing protocols</p>
+                            </div>
+                        </div>
+                        <div class="pillar reveal">
+                            <div class="pillar-icon"><i class="fas fa-star"></i></div>
+                            <div class="pillar-text">
+                                <h4>Holistic Astrology</h4>
+                                <p>Birth chart readings aligned with your healing journey</p>
+                            </div>
+                        </div>
+                        <div class="pillar reveal">
+                            <div class="pillar-icon"><i class="fas fa-dna"></i></div>
+                            <div class="pillar-text">
+                                <h4>BioScan Technology</h4>
+                                <p>FDA-cleared assessments to understand what your body needs</p>
+                            </div>
+                        </div>
+                        <div class="pillar reveal">
+                            <div class="pillar-icon"><i class="fas fa-heart"></i></div>
+                            <div class="pillar-text">
+                                <h4>Heart-Centered Coaching</h4>
+                                <p>Breaking unhealthy cycles and building a life of intention</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-forest" onclick="openBooking()">
+                        <i class="fas fa-calendar-check"></i> Book with Jocelyn
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JUICE SECTION -->
+    <section id="juice" class="juice-section">
+        <div class="juice-bg"></div>
+        <div class="juice-overlay"></div>
+        <div class="container">
+            <div class="juice-inner">
+                <div class="juice-text">
+                    <p class="eyebrow eyebrow-gold">Juice Programs</p>
+                    <h2 class="juice-title">JUICED<br><em>By Jocelyn</em></h2>
+                    <p class="juice-desc">Fresh, cold-pressed, and designed to reset your system from the inside out. Each month brings a new curated cleanse menu — crafted with intention for your healing.</p>
+                    <ul class="juice-features">
+                        <li><i class="fas fa-check-circle"></i> Monthly rotating cleanse menu</li>
+                        <li><i class="fas fa-check-circle"></i> Custom juice plans available</li>
+                        <li><i class="fas fa-check-circle"></i> Flexible pickup scheduling</li>
+                        <li><i class="fas fa-check-circle"></i> Nutritionist-designed protocols</li>
+                        <li><i class="fas fa-check-circle"></i> 1, 3, and 5-day options</li>
+                    </ul>
+                    <button class="btn btn-gold" onclick="openBooking('Monthly Juice Cleanse/Reset')">
+                        Order This Month's Cleanse
+                    </button>
+                </div>
+                <div class="juice-menu-card">
+                    <div class="jmc-header">
+                        <span class="jmc-month" id="currentMonth"></span>
+                        <span class="jmc-tag">Cleanse Menu</span>
+                    </div>
+                    <div class="jmc-items">
+                        <div class="jmc-item">
+                            <span class="jmc-dot" style="background:#4ade80"></span>
+                            <div class="jmc-info">
+                                <strong>Green Revival</strong>
+                                <span>Kale · Cucumber · Ginger · Lemon · Apple</span>
+                            </div>
+                            <span class="jmc-price">$12</span>
+                        </div>
+                        <div class="jmc-item">
+                            <span class="jmc-dot" style="background:#fbbf24"></span>
+                            <div class="jmc-info">
+                                <strong>Golden Glow</strong>
+                                <span>Turmeric · Pineapple · Mango · Orange</span>
+                            </div>
+                            <span class="jmc-price">$12</span>
+                        </div>
+                        <div class="jmc-item">
+                            <span class="jmc-dot" style="background:#f87171"></span>
+                            <div class="jmc-info">
+                                <strong>Root Reset</strong>
+                                <span>Beet · Carrot · Ginger · Lemon · Cayenne</span>
+                            </div>
+                            <span class="jmc-price">$12</span>
+                        </div>
+                        <div class="jmc-item">
+                            <span class="jmc-dot" style="background:#a78bfa"></span>
+                            <div class="jmc-info">
+                                <strong>Deep Cleanse</strong>
+                                <span>Blueberry · Spinach · Beet · Lemon · Mint</span>
+                            </div>
+                            <span class="jmc-price">$15</span>
+                        </div>
+                        <div class="jmc-item">
+                            <span class="jmc-dot" style="background:#34d399"></span>
+                            <div class="jmc-info">
+                                <strong>Alkaline Restore</strong>
+                                <span>Celery · Cucumber · Lemon · Spirulina</span>
+                            </div>
+                            <span class="jmc-price">$15</span>
+                        </div>
+                        <div class="jmc-item jmc-featured">
+                            <span class="jmc-dot" style="background:#c4953a"></span>
+                            <div class="jmc-info">
+                                <strong>Full Reset Bundle ✦</strong>
+                                <span>3-day cleanse · All 5 juices + immunity shot</span>
+                            </div>
+                            <span class="jmc-price">$85</span>
+                        </div>
+                    </div>
+                    <button class="jmc-cta" onclick="openBooking('Monthly Juice Cleanse/Reset')">
+                        Order Now <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HEALING ARTS -->
+    <section id="healing" class="healing">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Ancient Wisdom · Modern Healing</p>
+                <h2 class="section-title">The Stars. The Cards.<br><em>The Body.</em></h2>
+                <p class="section-sub">Each modality is a doorway — choose the one calling to you.</p>
+            </div>
+            <div class="healing-grid">
+                <div class="healing-card reveal" onclick="openBooking('Holistic Astrology Reading')">
+                    <div class="healing-img-wrap">
+                        <img src="images/astrology.jpg" alt="Holistic Astrology Reading">
+                        <div class="healing-img-overlay">
+                            <i class="fas fa-star-and-crescent"></i>
+                        </div>
+                    </div>
+                    <div class="healing-body">
+                        <span class="healing-price">From $55</span>
+                        <h3>Holistic Astrology</h3>
+                        <p>Your birth chart reveals the blueprint of your soul. Jocelyn reads your stars through a healing lens — uncovering energy, purpose, and your path forward.</p>
+                        <span class="healing-cta">Book Reading <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="healing-card reveal" onclick="openBooking('1-Question Tarot Reading')">
+                    <div class="healing-img-wrap">
+                        <img src="images/tarot.jpg" alt="Tarot Reading">
+                        <div class="healing-img-overlay">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                    </div>
+                    <div class="healing-body">
+                        <span class="healing-price">$35</span>
+                        <h3>Tarot Reading</h3>
+                        <p>One focused question. One powerful pre-recorded reading. Submit your intention and receive clarity and guidance for that single area of your life.</p>
+                        <span class="healing-cta">Book Reading <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="healing-card reveal" onclick="openBooking('BioScan Assessment')">
+                    <div class="healing-img-wrap">
+                        <img src="images/bioscan.jpg" alt="BioScan Assessment">
+                        <div class="healing-img-overlay">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                    </div>
+                    <div class="healing-body">
+                        <span class="healing-price">$120</span>
+                        <h3>BioScan Assessment</h3>
+                        <p>FDA-cleared state-of-the-art technology that scans your body's biofield. Discover what your body has been communicating — and what it needs to heal.</p>
+                        <span class="healing-cta">Book Scan <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Client Love</p>
+                <h2 class="section-title">Healing Stories</h2>
+                <p class="section-sub">Words from the community — real people, real transformation.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">"Jocelyn's astrology reading completely shifted my perspective. She connected my health struggles to my chart in a way no doctor ever had. Absolutely life-changing."</p>
+                    <div class="t-author">
+                        <div class="t-avatar">MK</div>
+                        <div>
+                            <strong>Maya K.</strong>
+                            <span>Holistic Astrology Reading</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">"The 3-day juice cleanse reset everything. I had more energy, clearer skin, and a mental clarity I hadn't felt in years. JUICED by Jocelyn is everything."</p>
+                    <div class="t-author">
+                        <div class="t-avatar">TW</div>
+                        <div>
+                            <strong>Tanya W.</strong>
+                            <span>Monthly Juice Cleanse</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="t-stars">★★★★★</div>
+                    <p class="t-text">"The BioScan revealed deficiencies I didn't even know I had. Between that and the coaching sessions, I finally understand what my body has been trying to tell me."</p>
+                    <div class="t-author">
+                        <div class="t-avatar">RL</div>
+                        <div>
+                            <strong>Regina L.</strong>
+                            <span>BioScan + Coaching</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-inner">
+                <div class="nl-text">
+                    <p class="eyebrow eyebrow-gold">Stay Connected</p>
+                    <h2>Healing Wisdom,<br><em>In Your Inbox</em></h2>
+                    <p>Join the Organically Grown community. Receive wellness tips, monthly juice menus, event announcements — and a <strong>10% discount</strong> on your first session.</p>
+                </div>
+                <div class="nl-form-wrap">
+                    <form class="nl-form" id="newsletterForm" onsubmit="subscribeNewsletter(event)">
+                        <div class="nl-row">
+                            <input type="text" placeholder="Your name" id="nlName" required>
+                            <input type="email" placeholder="Your email address" id="nlEmail" required>
+                        </div>
+                        <button type="submit" class="btn btn-gold btn-full">
+                            <i class="fas fa-leaf"></i> Join the Community — Get 10% Off
+                        </button>
+                        <p class="nl-note">No spam. Unsubscribe anytime. Love &amp; Light 🌿</p>
+                    </form>
+                    <div class="nl-success" id="nlSuccess">
+                        <div class="nl-success-icon"><i class="fas fa-check-circle"></i></div>
+                        <h3>Welcome to the community!</h3>
+                        <p>Your 10% discount code is on its way to your inbox. Love &amp; Light! 🌿</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Reach Out</p>
+                <h2 class="section-title">Let's Connect</h2>
+                <p class="section-sub">Questions? Ready to begin? Jocelyn responds within 24 hours.</p>
+            </div>
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <div class="ci-item reveal">
+                        <div class="ci-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Phone</h4>
+                            <a href="tel:6307014498">(630) 701-4498</a>
+                        </div>
+                    </div>
+                    <div class="ci-item reveal">
+                        <div class="ci-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Office Hours</h4>
+                            <p>Mon–Fri: 9:00 AM – 5:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="ci-item reveal">
+                        <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Chicago, IL &amp; Surrounding Suburbs</p>
+                        </div>
+                    </div>
+                    <div class="ci-item reveal">
+                        <div class="ci-icon"><i class="fab fa-facebook-f"></i></div>
+                        <div>
+                            <h4>Follow Jocelyn</h4>
+                            <a href="https://www.facebook.com/msIAMTHECURE" target="_blank">@msIAMTHECURE</a><br>
+                            <a href="https://www.facebook.com/JLHarrisPhD" target="_blank">@JLHarrisPhD</a>
+                        </div>
+                    </div>
+                    <button class="btn btn-forest" style="margin-top:1.5rem" onclick="openBooking()">
+                        <i class="fas fa-calendar-check"></i> Book a Session
+                    </button>
+                </div>
+                <form class="contact-form reveal" onsubmit="submitContact(event)">
+                    <h3>Send a Message</h3>
+                    <div class="cf-group">
+                        <input type="text" placeholder="Your full name" id="cName" required>
+                    </div>
+                    <div class="cf-group">
+                        <input type="email" placeholder="Your email address" id="cEmail" required>
+                    </div>
+                    <div class="cf-group">
+                        <input type="tel" placeholder="Your phone (optional)" id="cPhone">
+                    </div>
+                    <div class="cf-group">
+                        <select id="cService">
+                            <option value="">Interested in… (optional)</option>
+                            <option>Initial Holistic Wellness Consultation</option>
+                            <option>Holistic Astrology Reading</option>
+                            <option>1-Question Tarot Reading</option>
+                            <option>BioScan Assessment</option>
+                            <option>Monthly Juice Cleanse</option>
+                            <option>JUICED By Jocelyn Juice Plans</option>
+                            <option>Coaching Session</option>
+                            <option>Breaking Unhealthy Cycles</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="cf-group">
+                        <textarea placeholder="Your message…" id="cMessage" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-forest btn-full">
+                        Send Message <i class="fas fa-paper-plane"></i>
+                    </button>
+                    <div class="cf-success" id="cSuccess">
+                        <i class="fas fa-check-circle"></i> Message sent! Jocelyn will be in touch soon. Love &amp; Light 🌿
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-emblem">✦</span>
+                        <div>
+                            <span class="logo-main">Organically Grown</span>
+                            <span class="logo-tag">Holistic Integrative Healing</span>
+                        </div>
+                    </div>
+                    <p class="footer-tagline">"Wellness with Purpose. Heal Intentionally."</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/msIAMTHECURE" target="_blank" aria-label="Facebook msIAMTHECURE"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.facebook.com/JLHarrisPhD" target="_blank" aria-label="Facebook JLHarrisPhD"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Wellness Coaching</a></li>
+                        <li><a href="#services">Holistic Astrology</a></li>
+                        <li><a href="#services">Tarot Reading</a></li>
+                        <li><a href="#services">BioScan Assessment</a></li>
+                        <li><a href="#juice">Juice Programs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigate</h4>
+                    <ul>
+                        <li><a href="#about">About Jocelyn</a></li>
+                        <li><a href="#healing">Healing Arts</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="admin.html">Admin Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>
+                        <a href="tel:6307014498">(630) 701-4498</a><br>
+                        Mon–Fri · 9AM–5PM<br>
+                        Chicago, IL &amp; Suburbs
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Organically Grown · Holistic Integrative Healing. All rights reserved.</p>
+                <p>Love &amp; Light ✦</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOKING MODAL -->
+    <div class="modal-backdrop" id="bookingModal" onclick="handleBackdropClick(event)">
+        <div class="modal" id="modalBox">
+            <button class="modal-close" onclick="closeBooking()"><i class="fas fa-times"></i></button>
+            <div class="modal-steps-bar">
+                <div class="msb-item active" id="msb-1"><span>1</span> Service</div>
+                <div class="msb-line"></div>
+                <div class="msb-item" id="msb-2"><span>2</span> Schedule</div>
+                <div class="msb-line"></div>
+                <div class="msb-item" id="msb-3"><span>3</span> Your Info</div>
+                <div class="msb-line"></div>
+                <div class="msb-item" id="msb-4"><span>✓</span> Confirmed</div>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="modal-step active" id="mstep-1">
+                <h2 class="modal-title">Choose Your Service</h2>
+                <p class="modal-sub">Select the healing service you'd like to book with Jocelyn.</p>
+                <div class="modal-service-list" id="modalServiceList"></div>
+                <button class="btn btn-forest btn-full mt-1" onclick="goToStep(2)" id="nextBtn1" disabled>
+                    Choose a Date &amp; Time <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="modal-step" id="mstep-2">
+                <h2 class="modal-title">Choose a Date &amp; Time</h2>
+                <p class="modal-sub">Sessions are available via phone, video call, or in-person in the Chicago area.</p>
+                <div class="date-section">
+                    <label class="date-label">Select a Date</label>
+                    <input type="date" id="bookingDate" class="date-input" onchange="loadTimeSlots()">
+                </div>
+                <div class="time-slots-section">
+                    <label class="date-label">Available Times</label>
+                    <div class="time-slots" id="timeSlots">
+                        <p class="ts-placeholder">Please select a date above to see available times.</p>
+                    </div>
+                </div>
+                <div class="modal-nav">
+                    <button class="btn btn-ghost-forest" onclick="goToStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button class="btn btn-forest" onclick="goToStep(3)" id="nextBtn2" disabled>Your Info <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="modal-step" id="mstep-3">
+                <h2 class="modal-title">Your Information</h2>
+                <p class="modal-sub">Help Jocelyn prepare for your session with a little about you.</p>
+                <div class="booking-form">
+                    <div class="bf-row">
+                        <div class="bf-group">
+                            <label>First Name *</label>
+                            <input type="text" id="bFirstName" placeholder="First name">
+                        </div>
+                        <div class="bf-group">
+                            <label>Last Name *</label>
+                            <input type="text" id="bLastName" placeholder="Last name">
+                        </div>
+                    </div>
+                    <div class="bf-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="bEmail" placeholder="your@email.com">
+                    </div>
+                    <div class="bf-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="bPhone" placeholder="(xxx) xxx-xxxx">
+                    </div>
+                    <div class="bf-group">
+                        <label>What brings you to Organically Grown?</label>
+                        <textarea id="bGoals" rows="3" placeholder="Share your wellness goals, health concerns, or healing intentions…"></textarea>
+                    </div>
+                    <div class="bf-group">
+                        <label>How did you hear about us?</label>
+                        <select id="bReferral">
+                            <option value="">Select one…</option>
+                            <option>Facebook (msIAMTHECURE)</option>
+                            <option>Facebook (JLHarrisPhD)</option>
+                            <option>Friend or family referral</option>
+                            <option>Google search</option>
+                            <option>Instagram</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-nav">
+                    <button class="btn btn-ghost-forest" onclick="goToStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button class="btn btn-forest" onclick="confirmBooking()">Confirm Booking <i class="fas fa-check"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="modal-step" id="mstep-4">
+                <div class="booking-confirmed">
+                    <div class="bc-icon"><i class="fas fa-check-circle"></i></div>
+                    <h2>You're Booked!</h2>
+                    <p class="bc-sub">Love &amp; Light, <strong id="confirmedName"></strong> 🌿</p>
+                    <div class="bc-summary" id="bookingSummary"></div>
+                    <p class="bc-note">Jocelyn will reach out to confirm your session details. Check your inbox for a confirmation email.</p>
+                    <button class="btn btn-forest" onclick="closeBooking()">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAB -->
+    <a href="#" class="fab" onclick="openBooking();return false;" aria-label="Book a session">
+        <i class="fas fa-calendar-check"></i>
+    </a>
+
+    <script src="app.js"></script>
+</body>
+</html>
